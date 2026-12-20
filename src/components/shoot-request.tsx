@@ -9,18 +9,24 @@ import styles from './shoot-request.module.css';
 
 const steps = ['Package', 'Contact'];
 const titles = ['Choose a package', 'Your contact details'];
+const consultation = {
+  id: 'consultation', rates: undefined, name: 'Customize Your Own Package', image: 'parkhill-dining.webp',
+  detail: 'Mix and match your services.',
+  features: ['Choose the mix of photography, video, and extras that fits your listing.'],
+};
 const custom = { id:'custom', rates:undefined, name:'Custom shoot', image:'parkhill-twilight.webp', detail:'Choose individual services', features:['Tell us what you have in mind for your property or brand.'] };
 
-type Props = { initialPackage: string; initialCounts: Counts; initialSize: string; interest: string; quote: boolean };
+type Props = { initialPackage: string; initialCounts: Counts; initialSize: string; interest: string };
 
-export default function ShootRequest({ initialPackage, initialCounts, initialSize, interest, quote }: Props) {
+export default function ShootRequest({ initialPackage, initialCounts, initialSize, interest }: Props) {
   const [step, setStep] = useState(0);
   const [selected, setSelected] = useState(initialPackage);
   const [counts, setCounts] = useState(initialCounts);
   const [size, setSize] = useState(initialSize);
   const sqft = Number(size) || 0;
-  const order = orderFor(selected, counts, sqft);
-  const choices = order.pkg ? corePackages : [...corePackages, custom];
+  const byPhone = selected === consultation.id;
+  const order = orderFor(selected, byPhone ? {} : counts, sqft);
+  const choices = order.pkg || byPhone ? [...corePackages, consultation] : [...corePackages, custom, consultation];
   const [preview, setPreview] = useState('');
   const [details, setDetails] = useState({
     name: '', email: '', phone: '',
@@ -30,10 +36,10 @@ export default function ShootRequest({ initialPackage, initialCounts, initialSiz
   const heading = useRef<HTMLHeadingElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
   const status = useRef<HTMLParagraphElement>(null);
-  const chosen = order.pkg ?? custom;
+  const chosen = byPhone ? consultation : order.pkg ?? custom;
   const extraLabel = order.pkg ? 'extra' : 'service';
   const countLabel = order.extras.length + ' ' + extraLabel + (order.extras.length === 1 ? '' : 's');
-  const summary = order.pkg?.name ?? (order.extras.length ? 'Individual services' : custom.name);
+  const summary = byPhone ? consultation.name : order.pkg?.name ?? (order.extras.length ? 'Individual services' : custom.name);
   function choose(id:string, values:Counts) {
     setSelected(id);
     const included = corePackages.find(p => p.id === id)?.includes ?? [];
@@ -80,6 +86,14 @@ export default function ShootRequest({ initialPackage, initialCounts, initialSiz
       go(1);
       return;
     }
+    if (byPhone) {
+      const body = [
+        'I’d like to discuss a custom shoot and pricing by phone.',
+        size ? size + ' sq ft' : '', interest, details.name.trim(), details.email.trim(), details.phone.trim(),
+      ].filter(Boolean).join('\r\n');
+      window.location.assign('mailto:newedgevisuals@gmail.com?subject=Custom%20package%20inquiry&body=' + encodeURIComponent(body));
+      return;
+    }
     const text = [
       'New Edge Visuals • Shoot request',
       size ? size + ' sq ft' : '',
@@ -103,7 +117,7 @@ export default function ShootRequest({ initialPackage, initialCounts, initialSiz
         <Image key={picture.id} src={'/images/' + picture.image} alt="" fill sizes="(max-width: 800px) 1px, 43vw" />
         <div className={styles.caption}>
           <p><MapPin size={15} aria-hidden="true"/> Maryland · DC · Northern Virginia</p>
-          <h1>{quote ? 'Request a ' : 'Book a '}<em>{quote ? 'quote.' : 'shoot.'}</em></h1>
+          <h1>Book a <em>shoot.</em></h1>
           <div className={styles.features}>
             <strong>{picture.id === 'custom' ? summary : picture.name}</strong>
             <span>{picture.id === 'custom' && order.extras.length ? order.extras.slice(0,3).map(item=>item.name).join(' · ') + (order.extras.length > 3 ? ' and more' : '') : picture.features.join(' · ')}</span>
@@ -126,7 +140,7 @@ export default function ShootRequest({ initialPackage, initialCounts, initialSiz
           <div key={step} className={styles.panel}>
             <div className={styles.title}>
               <h2 tabIndex={-1} ref={heading}>{titles[step]}</h2>
-              {step === 0 && <ServicePicker selected={selected} counts={counts} sqft={sqft} onApply={choose}/>}
+              {step === 0 && !byPhone && <ServicePicker selected={selected} counts={counts} sqft={sqft} onApply={choose}/>}
             </div>
             {interest && <p className={styles.interest}>Your inquiry · {interest}</p>}
             {step === 0 && <>
@@ -142,14 +156,14 @@ export default function ShootRequest({ initialPackage, initialCounts, initialSiz
                       onChange={() => choose(item.id,counts)}/>
                     <Image data-custom={item.id === 'custom'} src={'/images/' + item.image} width={80} height={80} alt=""/>
                     <span><strong>{item.id === 'custom' ? summary : item.name}</strong><small>{item.id === 'custom' && order.extras.length ? countLabel + ' selected' : item.detail}</small></span>
-                    <b>{item.rates ? priceLabel(rate(item.rates,sqft),!sqft) : order.total}</b>
+                    <b>{item.rates ? priceLabel(rate(item.rates,sqft),!sqft) : item.id === consultation.id ? 'By quote' : order.total}</b>
                     <i aria-hidden="true">{item.id === selected && <Check size={14} strokeWidth={3}/>}</i>
                   </label>
                 ))}
               </fieldset>
               {order.needsVideo && <p className={styles.note} role="alert">The coming soon clip requires a video. Update your selection in All services.</p>}
               {order.total==='Confirm rate' && <p className={styles.note}>We’ll confirm the exact rate for this square footage before booking.</p>}
-              {!order.needsVideo && order.total!=='Confirm rate' && !order.extras.length && <p className={styles.note}>Add extras or choose individual services in All services. Availability is subject to confirmation.</p>}
+              {!byPhone && !order.needsVideo && order.total!=='Confirm rate' && !order.extras.length && <p className={styles.note}>Add extras or choose individual services in All services. Availability is subject to confirmation.</p>}
             </>}
             {order.extras.length > 0 && <details className={styles.extras}>
               <summary>
@@ -160,8 +174,8 @@ export default function ShootRequest({ initialPackage, initialCounts, initialSiz
             </details>}
             {step > 0 && <div className={styles.summary}>
               <Image data-custom={chosen.id === 'custom'} src={'/images/' + chosen.image} width={62} height={62} alt=""/>
-              <div><strong>{summary} · {order.total}</strong>
-                <small>{size ? size+' sq ft' : chosen.detail}</small>
+              <div><strong>{summary}{!byPhone && ' · ' + order.total}</strong>
+                <small>{size && !byPhone ? size+' sq ft' : chosen.detail}</small>
               </div>
               <button type="button" aria-label="Edit package" onClick={() => go(0)}>Edit</button>
             </div>}
@@ -171,12 +185,15 @@ export default function ShootRequest({ initialPackage, initialCounts, initialSiz
                 <label>Email<input {...field('email')} type="email" autoComplete="email" required/></label>
                 <label>Phone <span>(optional)</span><input {...field('phone')} type="tel" autoComplete="tel"/></label>
               </div>
-              <p className={styles.note}>Copy your request to share with New Edge Visuals. This preview doesn’t send your details or reserve a date.</p>
+              <p className={styles.note}>{byPhone
+                ? 'Review and send your request in your email app. No date is reserved yet.'
+                : 'Copy your request to share with New Edge Visuals. This preview doesn’t send your details or reserve a date.'}</p>
             </div>}
           </div>
           <div className={styles.actions}>
             {step > 0 && <button type="button" onClick={() => go(0)}>Back</button>}
-            <button type="submit" disabled={order.needsVideo}>{step === 1 ? <><Copy size={16} aria-hidden="true"/>Copy request</> : 'Continue'}</button>
+            <button type="submit" disabled={order.needsVideo}>{step === 0 ? 'Continue' : byPhone
+              ? 'Continue to email' : <><Copy size={16} aria-hidden="true"/>Copy request</>}</button>
           </div>
           <p ref={status} className={styles.status} role="status">{result}</p>
           {fallback && <textarea aria-label="Your shoot request" readOnly value={fallback} rows={7} onFocus={e => e.target.select()}/>}

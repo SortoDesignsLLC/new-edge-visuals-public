@@ -96,6 +96,7 @@
   .extra-preview {display:none}
   .specialty-list article {display:grid;grid-template-columns:min(23vw,100px) 1fr;gap:0 14px}
   .extra-thumb {display:block;position:relative;grid-row:span 2;width:100%;aspect-ratio:1;overflow:hidden;border-radius:9px;background:white}
+  .specialty-list article:not(:has(a)) .extra-thumb {grid-row:auto}
   .specialty-list a {justify-self:start}
 }
 .specialty-list article:target {border-color:var(--gold);background:#eae4d4;box-shadow:0 0 0 10px #eae4d4;clip-path:inset(0 -10px)}

@@ -9,11 +9,12 @@ import { addOns, bundles, corePackages, services } from '@/data/packages';
 import { specialtyServices } from '@/data/specialties';
 import { serviceCategories } from '@/data/services';
 import ShootRequest from '@/components/shoot-request';
+import Contact from '@/components/contact';
 import PhotoShowcase from '@/components/photo-showcase';
 const pages: Record<string,{title:string;description:string}> = {
   portfolio:{title:'A different perspective.',description:'Watch our client film from Parkhill Drive, then explore our recent projects.'},
   about:{title:'Two perspectives. One vision.',description:'Real estate experience meets a creative eye. We’re New Edge Visuals, a sibling-owned media business serving Maryland, Washington, DC, and Northern Virginia.'},
-  contact:{title:'Good stories start here.',description:'A new listing, a new build, or a new direction for your business. Let’s find the right way to bring it into focus.'},
+  contact:{title:'Contact New Edge Visuals',description:'Email New Edge Visuals about photography, video, or a custom quote.'},
   book:{title:'Let’s plan your next shoot.',description:'Find the right starting point for your property. Explore our packages, then shape the details around your project.'},
 };
 export function generateStaticParams(){return Object.keys(pages).map(slug=>({slug}));}
@@ -25,17 +26,11 @@ export async function generateMetadata({ params }: { params: Promise<{slug: stri
 type Query = Record<string, string | string[] | undefined>;
 const first = (value: Query[string]) => Array.isArray(value) ? value[0] : value;
 
-function requestProps(query: Query, quote: boolean) {
+function requestProps(query: Query) {
   const requested = first(query.package)?.toLowerCase() ?? '';
   const aliases: Record<string,string> = {essential:'base', signature:'pro', premier:'plus'};
   const service = first(query.service) || first(query.interest);
-  const topic = [...serviceCategories, ...specialtyServices,
-    {id:'brand-content', title:'Brand photography and video'},
-    {id:'construction-media', title:'Construction media'},
-  ].find(item => item.id === service)?.title;
-  const bundle = bundles.find(item => item.id === first(query.bundle))?.name;
-  const extras = first(query.addons)?.split(', ').filter(name => addOns.includes(name));
-  const interest = [topic, bundle, ...(extras ?? [])].filter(Boolean).join(', ');
+  const interest = inquiryTopic(query);
   const standalone: Record<string,string> = {
     'virtual-tours':'tour', 'floor-plans':'floor', 'virtual-staging':'staging', 'twilight-photography':'twilight',
   };
@@ -45,14 +40,28 @@ function requestProps(query: Query, quote: boolean) {
   const initialSize = first(query.sqft) || '';
   const initialPackage = corePackages.find(item => item.id === (aliases[requested] ?? requested))?.id
     ?? (Object.keys(initialCounts).length ? 'custom' : undefined)
-    ?? (service === 'photography' ? 'base' : quote || interest ? 'custom' : 'pro');
-  return { initialPackage, initialCounts, initialSize: /^\d{1,9}$/.test(initialSize) ? initialSize : '', interest, quote };
+    ?? (service === 'photography' ? 'base' : interest ? 'custom' : 'pro');
+  return { initialPackage, initialCounts, initialSize: /^\d{1,9}$/.test(initialSize) ? initialSize : '', interest };
+}
+
+function inquiryTopic(query: Query) {
+  const service = first(query.service) || first(query.interest);
+  const topic = [...serviceCategories, ...specialtyServices,
+    {id:'brand-content', title:'Brand photography and video'},
+    {id:'construction-media', title:'Construction media'},
+  ].find(item => item.id === service)?.title;
+  const bundle = bundles.find(item => item.id === first(query.bundle))?.name;
+  const extras = first(query.addons)?.split(', ').filter(name => addOns.includes(name));
+  return [topic, bundle, ...(extras ?? [])].filter(Boolean).join(', ');
 }
 
 export default async function Page({params,searchParams}:{params:Promise<{slug:string}>;searchParams:Promise<Query>}) {
   const {slug}=await params;const page=pages[slug];if(!page)notFound();const query=await searchParams;
-  if (slug === 'book' || slug === 'contact') {
-    const props = requestProps(query, slug === 'contact');
+  if (slug === 'contact') {
+    return <><Header/><Contact topic={inquiryTopic(query)}/><Footer/></>;
+  }
+  if (slug === 'book') {
+    const props = requestProps(query);
     return <><Header/><ShootRequest key={JSON.stringify(props)} {...props}/><Footer/></>;
   }
   return <><Header/><main id="main-content" className="edge-subpage edge-wrap">

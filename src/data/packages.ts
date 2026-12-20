@@ -81,7 +81,7 @@ export function orderFor(id: string, counts: Counts, sqft: number) {
 export const bundles=[
   {name:'Photography + Video',description:'Property photography paired with motion.',id:'photography-video'},
   {name:'Photography + Drone',description:'Interior details and a wider perspective.',id:'photography-drone'},
-  {name:'Complete Listing Media',description:'A tailored mix of media for your property.',id:'complete-listing-media'}
+  {name:'Create Your Own Package',description:'Mix and match photos, video, and extras for your listing.',custom:true,id:'complete-listing-media'}
 ];
 // Preserve earlier inquiry links.
 export const addOns=['Twilight Photography','3D Virtual Tours','2D Floor Plans','Drone Photography & Video','Virtual Staging','Social Media Reels','Additional Edited Photos'];

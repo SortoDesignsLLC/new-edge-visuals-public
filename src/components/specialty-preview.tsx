@@ -26,7 +26,9 @@ export default function SpecialtyPreview() {
         <h2>Listing <em>extras.</em></h2>
         <div className="specialty-list" onMouseLeave={() => setHovered('')}>
           {specialtyServices.map(service => (
-            <article key={service.id} id={service.id} onMouseEnter={() => setHovered(service.id)}>
+            <article key={service.id} id={service.id} onMouseEnter={() => setHovered(service.id)}
+              tabIndex={service.status === 'preparing' && service.id !== 'virtual-staging' ? 0 : undefined}
+              onFocus={() => setFocused(service.id)} onBlur={() => setFocused('')}>
               <span className="extra-thumb">
                 <Image src={'/images/' + previews[service.id]} alt="" fill sizes="100px"/>
               </span>
@@ -34,11 +36,11 @@ export default function SpecialtyPreview() {
                 <h3>{service.title}</h3>
                 <p>{service.benefit}</p>
               </div>
-              <Link href={'/contact?interest=' + service.id}
-                onFocus={() => setFocused(service.id)} onBlur={() => setFocused('')}>
-                {service.status === 'confirmed' ? 'Get a quote' : 'Ask about availability'}
-                <span className="sr-only"> for {service.title}</span>
-              </Link>
+              {service.status === 'confirmed' && (
+                <Link href={'/contact?interest=' + service.id}>
+                  Get a quote<span className="sr-only"> for {service.title}</span>
+                </Link>
+              )}
             </article>
           ))}
         </div>

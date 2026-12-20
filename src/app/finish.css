@@ -73,19 +73,30 @@ body .photo-portrait .photo-tile-image,body .photo-portrait .photo-tile:after{bo
   .signature-base{font-size:11px;gap:20px 8px}
 }
 .nev-brand{display:inline-flex;align-items:center;gap:10px;flex:none;vertical-align:middle}
-.nev-brand img:first-child{width:76px;height:auto;padding:5px 6px;filter:drop-shadow(0 0 1px #fff5da) drop-shadow(0 0 1px #fff5da)}
-.nev-brand img:last-child{width:116px;height:auto;filter:brightness(0) invert(1)}
+.nev-brand .nev-mark{position:relative;width:64px;margin:5px 6px}
+.nev-mark img{
+  display:block;width:100%;height:auto;filter:drop-shadow(0 0 1px #fff5da);
+  clip-path:polygon(0 0,15% 0,15% 30.7%,85% 30.7%,85% 0,100% 0,100% 100%,0 100%);
+}
+/* Isolate the drone above the roof and between the viewfinder corners. */
+.nev-mark::after{
+  content:"";position:absolute;inset:0;
+  background:#bfc1c3;
+  mask:url('/images/nev-mark.png') center/100% 100% no-repeat;
+  clip-path:inset(0 15% 69.3%);
+}
+.nev-brand > img{width:116px;height:auto;filter:brightness(0) invert(1)}
 .signature .nev-brand{margin-bottom:6px}
 .about-brand{float:right;width:min(31%,340px);height:auto;margin:-28px 0 0 4vw}
 .edge-page-intro:has(.about-brand){display:flow-root}
 @media(max-width:1080px){
  .edge-header .nev-brand{gap:7px}
- .edge-header .nev-brand img:first-child{width:62px}
- .edge-header .nev-brand img:last-child{width:96px}
+ .edge-header .nev-brand .nev-mark{width:50px}
+ .edge-header .nev-brand > img{width:96px}
 }
 @media(max-width:760px){
  .about-brand{float:none;width:220px;margin:-32px auto 0}
- .edge-header .nev-brand img:first-child{width:54px;padding:4px}
- .edge-header .nev-brand img:last-child{width:86px}
+ .edge-header .nev-brand .nev-mark{width:46px;margin:4px}
+ .edge-header .nev-brand > img{width:86px}
 }
-@media(max-width:370px){.edge-header .nev-brand img:last-child{display:none}}
+@media(max-width:370px){.edge-header .nev-brand > img{display:none}}
