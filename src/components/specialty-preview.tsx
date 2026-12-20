@@ -10,7 +10,7 @@ const previews: Record<string, string> = {
   'twilight-photography': 'parkhill-twilight.webp',
   'virtual-tours': 'parkhill-foyer.webp',
   'floor-plans': 'sample-floor-plan.svg',
-  'drone-media': 'aerial.jpg',
+  'drone-media': 'drone-estate.webp',
   'virtual-staging': 'parkhill-lounge.webp',
 };
 

@@ -79,9 +79,9 @@ export function orderFor(id: string, counts: Counts, sqft: number) {
 }
 
 export const bundles=[
-  {name:'Photography + Video',description:'Property photography paired with motion.',id:'photography-video'},
-  {name:'Photography + Drone',description:'Interior details and a wider perspective.',id:'photography-drone'},
-  {name:'Create Your Own Package',description:'Mix and match photos, video, and extras for your listing.',custom:true,id:'complete-listing-media'}
+  {name:'Photography + Video',description:'Listing photos and a cinematic walkthrough.',image:'service-concepts.png',crop:'right top',id:'photography-video'},
+  {name:'Photography + Drone',description:'Interior photos and aerial views of the property.',image:'service-concepts.png',crop:'left bottom',id:'photography-drone'},
+  {name:'Create Your Own Package',description:'Mix and match photos, video, and extras for your listing.',image:'parkhill-twilight.webp',id:'complete-listing-media'}
 ];
 // Preserve earlier inquiry links.
 export const addOns=['Twilight Photography','3D Virtual Tours','2D Floor Plans','Drone Photography & Video','Virtual Staging','Social Media Reels','Additional Edited Photos'];

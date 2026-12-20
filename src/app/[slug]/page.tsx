@@ -38,7 +38,7 @@ function requestProps(query: Query) {
   if (service && standalone[service]) ids.push(standalone[service]);
   const initialCounts = Object.fromEntries(services.filter(s => ids.includes(s.id)).map(s => [s.id,1]));
   const initialSize = first(query.sqft) || '';
-  const initialPackage = corePackages.find(item => item.id === (aliases[requested] ?? requested))?.id
+  const initialPackage = requested === 'consultation' ? 'consultation' : corePackages.find(item => item.id === (aliases[requested] ?? requested))?.id
     ?? (Object.keys(initialCounts).length ? 'custom' : undefined)
     ?? (service === 'photography' ? 'base' : interest ? 'custom' : 'pro');
   return { initialPackage, initialCounts, initialSize: /^\d{1,9}$/.test(initialSize) ? initialSize : '', interest };
