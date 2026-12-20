@@ -23,7 +23,8 @@ function resolveOrigin() {
 }
 
 export const siteOrigin = resolveOrigin();
-export const isPublicSite = siteOrigin?.origin === 'https://newedgevisuals.com'
+export const isPublicSite = (siteOrigin?.origin === 'https://www.newedgevisuals.com'
+  || siteOrigin?.origin === 'https://newedgevisuals.com')
   && process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview';
 
 const images = siteOrigin ? [{
