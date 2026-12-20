@@ -1,0 +1,91 @@
+@font-face{font-family:Manrope;src:url('../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url('../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url('../../node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2') format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
+:root{--sans:Manrope,Arial,sans-serif;--display:Newsreader,Georgia,serif}
+body,body :is(button,input,summary,textarea,select,.edge-button,.button,.edge-menu-toggle,.photo-lightbox button,.svc-selector-options button){font-family:var(--sans)}
+body :is(main,footer) em,body .svc-hero h1 em,body .pkg-hero h1 em,body .svc-copy .svc-serif,body .svc-example-grid h3{font-family:var(--display);font-weight:360;letter-spacing:-.04em}
+body .reference-home .edge-hero h1{font-weight:450;line-height:1.12}
+body .edge-kicker,body .eyebrow,.edge-desktop-nav a,.edge-button,.edge-nav-book{font-weight:650}
+body .photo-tile-caption strong{font-family:var(--display);font-weight:410;letter-spacing:-.035em}
+body .photo-portrait .photo-tile-caption strong{font:420 clamp(23px,2.05vw,32px)/1.12 var(--display);letter-spacing:-.035em}
+body .photo-portrait .photo-tile-caption small{font:650 10px/1.4 var(--sans);letter-spacing:.14em;margin-top:6px}
+body .photo-portrait .photo-tile-caption{height:74px}
+body .photo-portrait .photo-tile-image,body .photo-portrait .photo-tile:after{bottom:93px}
+.studio-intro{gap:6vw}
+.studio-intro .edge-kicker{margin-bottom:20px}
+.studio-questions{padding:26px 30px;background:linear-gradient(120deg,#f2ecdf,#f8f5ee);border-radius:22px;border:1px solid #e8e0d1}
+.studio-questions h3{font:420 32px/1.1 var(--display);letter-spacing:-.035em;margin:0 0 8px}
+.studio-questions details:last-child{border:0}
+.studio-questions summary{font-size:16px;line-height:1.45;font-weight:550;padding:12px 0;gap:14px}
+.studio-questions summary small{font:italic 17px var(--display);color:#866942}
+.studio-questions summary span{width:29px;height:29px;flex:none;display:grid;place-items:center;background:#fffaf0;border:1px solid #e0d5bf;border-radius:50%;font:400 18px var(--sans)}
+.studio-questions details[open] summary span{background:#473d2c;color:white}
+.studio-questions p{padding:0 12px 16px 29px;font-size:15px}
+.studio-grid a{background:linear-gradient(155deg,#fffefa,#f8f4e9);overflow:hidden}
+.studio-grid h3{font-weight:600;letter-spacing:-.04em}
+.studio-grid p{font-size:15px}
+.studio-grid .studio-symbol{width:100%;height:112px;background:none;justify-items:center}
+.gear{display:block;width:122px;aspect-ratio:1;background:url('/images/studio-equipment.png') no-repeat;background-size:200% 200%;filter:drop-shadow(0 9px 6px #35271326);transition:transform .45s}
+.gear-0{background-position:left top}
+.gear-1{background-position:right top}
+.gear-2{background-position:left bottom;width:142px;margin-top:-16px;animation:studio-float 4s ease-in-out infinite}
+.gear-3{background-position:right bottom;width:111px}
+.studio-grid a:is(:hover,:focus-visible) .studio-symbol{transform:scale(1.07) rotate(-3deg)}
+.studio-grid .studio-symbol{transition:transform .45s}
+@media(min-width:701px) and (max-width:980px){
+  body .photo-portrait .photo-tile-caption strong{font-size:20px}
+  body .photo-portrait .photo-tile-caption small{font-size:9px;letter-spacing:.06em}
+  .studio-questions{padding:20px}
+}
+@media(max-width:700px){
+  .studio-questions{padding:20px 16px}
+  .studio-questions summary{gap:9px;font-size:15px}
+  .studio-questions h3{font-size:28px}
+  .studio-grid .studio-symbol{height:88px}
+  .gear{width:90px}.gear-2{width:104px}.gear-3{width:82px}
+  body .photo-portrait .photo-tile-caption strong{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.studio-grid .studio-symbol,.gear{animation:none;transition:none}}
+.signature{background:#141412;color:#fff;padding:0}
+.signature-invite,.signature-base,.signature-actions,.signature nav{display:flex;align-items:center;gap:24px}
+.signature-invite,.signature-base{justify-content:space-between}
+.signature-invite{padding:28px 0}
+.signature-name{font:550 29px/1.15 var(--sans);letter-spacing:-.05em}
+.signature-name em{color:#e4c68d}
+.signature-invite p,.signature-base{font-size:12px;line-height:1.6;color:#bdbab1}
+.signature-invite p{margin:5px 0 0}
+.signature-actions{font-size:13px;font-weight:600}
+.signature-book{background:#e4c68d;color:#141412;display:inline-flex;align-items:center;border-radius:30px;padding:0 19px;min-height:43px}
+.signature-base{border-top:1px solid #ffffff26;padding:17px 0 20px}
+.signature nav{color:#eeeae2;font-size:13px;flex-wrap:wrap}
+.signature a:not(.signature-book):hover{color:#e4c68d;text-decoration:underline;text-underline-offset:4px}
+.signature-book:hover{background:white}
+@media(max-width:900px){
+  .signature-base{flex-wrap:wrap;gap:14px}
+  .signature nav{order:-1;width:100%;gap:10px 22px}
+}
+@media(max-width:740px){
+  .signature-invite{flex-direction:column;align-items:start;gap:18px;padding:24px 0 20px}
+  .signature-name{font-size:25px}
+  .signature-actions{gap:16px;font-size:12px;flex-wrap:wrap}
+  .signature-book{padding:0 14px}
+  .signature nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .signature-base{font-size:11px;gap:20px 8px}
+}
+.nev-brand{display:inline-flex;align-items:center;gap:10px;flex:none;vertical-align:middle}
+.nev-brand img:first-child{width:76px;height:auto;padding:5px 6px;filter:drop-shadow(0 0 1px #fff5da) drop-shadow(0 0 1px #fff5da)}
+.nev-brand img:last-child{width:116px;height:auto;filter:brightness(0) invert(1)}
+.signature .nev-brand{margin-bottom:6px}
+.about-brand{float:right;width:min(31%,340px);height:auto;margin:-28px 0 0 4vw}
+.edge-page-intro:has(.about-brand){display:flow-root}
+@media(max-width:1080px){
+ .edge-header .nev-brand{gap:7px}
+ .edge-header .nev-brand img:first-child{width:62px}
+ .edge-header .nev-brand img:last-child{width:96px}
+}
+@media(max-width:760px){
+ .about-brand{float:none;width:220px;margin:-32px auto 0}
+ .edge-header .nev-brand img:first-child{width:54px;padding:4px}
+ .edge-header .nev-brand img:last-child{width:86px}
+}
+@media(max-width:370px){.edge-header .nev-brand img:last-child{display:none}}

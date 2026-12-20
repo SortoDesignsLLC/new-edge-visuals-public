@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220">
+  <title>Illustrative two-bedroom floor plan</title>
+  <path fill="#fffdf8" d="M34 16h452v188H34z"/>
+  <g stroke="#4b453d" stroke-width="5" fill="none">
+    <path d="M34 16h452v188H258m-32 0H34V16M177 16v77m0 30v6H34m143 0v18m0 30v27M342 16v75m0 30v83m0-66h144"/>
+  </g>
+  <g stroke="#b2a58f" stroke-width="1.5" fill="none">
+    <path d="M177 93h-30a30 30 0 0 0 30 30m0 24h-30a30 30 0 0 0 30 30M342 91h30a30 30 0 0 1-30 30m-84 83v-32a32 32 0 0 0-32 32"/>
+    <path d="M47 21h53v52H47zM47 35h53m-26-14v14M421 21h53v52h-53zM421 35h53m-26-14v14M40 136h26v62H40zM184 22h150v20H184zM208 60h95v22h-95zM205 107v60h15v-60zM226 116h24v42h-24zM296 106h31v60h-31zM351 145h125v49H351z"/>
+    <path stroke="#fffdf8" stroke-width="7" d="M34 48v41M230 16h55M486 49v50M80 204h42"/>
+    <path d="M34 48v41M230 16h55M486 49v50M80 204h42"/>
+  </g>
+  <g fill="#453c2f" font-family="Arial,sans-serif" font-size="11" text-anchor="middle">
+    <text x="99" y="101">Bedroom</text><text x="423" y="102">Bedroom</text>
+    <text x="106" y="171">Bath</text><text x="256" y="75">Kitchen</text>
+    <text x="275" y="140">Living</text><text x="414" y="173">Closet</text>
+  </g>
+</svg>

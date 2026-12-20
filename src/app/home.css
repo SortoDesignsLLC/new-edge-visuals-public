@@ -1,0 +1,186 @@
+body:has(.nev){padding-bottom:0;background:white}
+.nev{--accent:#926b28;--sand:#f0ecdf;--pad:4vw;background:white;color:#151513}
+.nev .edge-wrap{width:calc(100% - 2 * var(--pad));max-width:1560px;margin:auto}
+.nev .edge-header{inset:0 0 auto;width:100%;padding-inline:var(--pad);border-radius:0;height:84px}
+.nev .edge-header-scrolled{background:#11110ff5;height:68px}
+.nev .edge-wordmark:before,.nev .edge-desktop-nav a:hover{color:#e4c484}
+.nev .nev-cover{min-height:max(560px,100svh);position:relative;isolation:isolate;display:flex;align-items:flex-end;padding:115px var(--pad) 7svh;color:white;background:#242019}
+.nev-cover img{object-fit:cover;object-position:55% center;z-index:-2}
+.nev-cover:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(#0009,transparent 27%,transparent 46%,#0009),linear-gradient(50deg,#100b0580,transparent 65%)}
+.nev .edge-kicker,.nev-credit a{font:750 11px/1.4 var(--sans);letter-spacing:.17em;color:var(--accent);margin:0 0 18px}
+.nev .edge-kicker:before{background:#c49d57}
+.nev-cover .nev-copy .edge-kicker{color:#f4e5c4;margin-bottom:26px}
+.nev h1,.nev h2{font:420 clamp(40px,4.4vw,76px)/1.06 var(--sans);letter-spacing:-.05em;margin:0}
+.nev .nev-copy h1{font-size:clamp(46px,6.25vw,116px);line-height:1.03;color:white}
+.nev :is(h1,h2) em{font:350 1.04em/1 var(--display);font-style:italic;letter-spacing:-.045em}
+.nev .edge-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0;align-items:center}
+.nev-copy .edge-actions{margin-top:40px}
+.nev .edge-button{min-height:51px;padding:0 26px;font-size:13px}
+.nev .edge-white,.nev .edge-nav-book{background:white;color:black}
+.nev .edge-glass{background:#1112;border:1px solid #ffffff99;color:white}
+.nev .edge-button:hover,.nev .edge-nav-book:hover{background:#e7c98e;color:black}
+.nev-credit{margin-left:auto;text-align:right;font-size:11px;color:#fffD}
+.nev-credit a{display:block;color:white}
+.nev-rail{display:grid;grid-template-columns:repeat(4,1fr);padding:28px var(--pad);background:var(--sand)}
+.nev-rail a{padding:4px 0;text-align:center;font-weight:600;letter-spacing:-.04em;font-size:clamp(16px,1.6vw,28px)}
+.nev-rail a+a{border-left:1px solid #cfc4aa}
+.nev-questions small,.nev-questions summary span{color:var(--accent);margin-left:.3em}
+.nev .edge-section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:0 0 32px}
+.nev-gallery,.nev-about,.nev-services{padding-block:clamp(50px,5vw,90px)}
+.nev-gallery{scroll-margin-top:68px}
+.nev .photo-home{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0}
+.nev .photo-home .photo-tile{height:clamp(240px,24vw,410px);border-radius:8px}
+.nev .photo-home img{object-fit:cover}
+.nev .photo-home .photo-tile-caption{inset:auto 7% 8%;color:white}
+.nev .photo-home .photo-tile-caption strong{font:500 clamp(19px,1.65vw,32px)/1.15 var(--sans);letter-spacing:-.045em}
+.nev .photo-home small,.nev .photo-home .photo-open,.nev .photo-tile-top span+span{display:none}
+.nev .photo-tile-top{inset:7% auto auto 7%;font-size:10px}
+.nev-note{font-size:12px;color:#706958;margin-top:14px}
+.nev-about{background:var(--sand);padding-block:clamp(34px,4vw,68px)}
+#process-title{scroll-margin-top:116px}
+.nev-about .edge-button{display:inline-flex;gap:10px;background:#181815;color:white}
+.nev-about .edge-button:hover{background:#e7c98e;color:#151513}
+.shoot-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.shoot-steps li{position:relative;isolation:isolate;overflow:hidden;background:#fff;border-radius:14px;padding:clamp(20px,2vw,34px);border:1px solid #b994542e;box-shadow:0 8px 24px #47300d0a}
+.shoot-steps li:nth-child(2){background:radial-gradient(ellipse at top right,#51432b,transparent 70%),#181814;color:white}
+.step-art{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;color:#936c2b}
+.step-art svg{width:76px;height:67px;filter:drop-shadow(0 5px 4px #29170328)}
+.step-art span{font:italic 400 40px/1 var(--display);letter-spacing:-.05em;padding-top:8px}
+.step-art:before{content:'';position:absolute;z-index:-1;right:-82px;top:-122px;width:245px;height:245px;border-radius:50%;border:1px solid #c4984b38;box-shadow:0 0 0 12px #c4984b0a,0 0 0 24px #c4984b09,0 0 0 36px #c4984b08}
+.shoot-steps h3{font:550 clamp(23px,2.1vw,36px)/1.15 var(--sans);letter-spacing:-.045em;margin:0}
+.shoot-steps p{color:#56534b;margin:12px 0 0;font-size:15px;line-height:1.6;text-wrap:pretty}
+.shoot-steps li:nth-child(2) p{color:#e6e1d7}
+.shoot-steps li:nth-child(2) .step-art{color:#f1cf8c}
+.shoot-faq>summary{display:flex;align-items:center;gap:14px;cursor:pointer;width:fit-content;margin-top:22px;font-size:15px;font-weight:650;list-style:none}
+.shoot-faq>summary::-webkit-details-marker{display:none}
+.shoot-faq>summary span{font-size:24px;color:var(--accent)}
+.shoot-faq[open]>summary span{transform:rotate(45deg)}
+.nev-questions p{color:#534f46;line-height:1.65;font-size:15px;margin:18px 0 25px}
+@media(prefers-reduced-motion:no-preference){
+  .step-art svg,.shoot-steps li{transition:transform .35s ease}
+  .shoot-steps li:hover{transform:translateY(-4px)}
+  .shoot-steps li:hover svg{transform:scale(1.12) rotate(-8deg)}
+  .shoot-steps li:nth-child(2):hover svg{transform:scale(1.1) rotate(4deg)}
+}
+@media(max-width:760px){
+  .shoot-steps{grid-template-columns:1fr;gap:12px}
+  .shoot-steps li{padding:17px 20px 20px}
+  .step-art{margin-bottom:12px}
+  .step-art svg{width:55px;height:49px}
+  .step-art span{font-size:34px;padding-top:4px}
+  .shoot-steps p{max-width:none;font-size:14px;margin-top:8px}
+}
+.nev-questions details{border-bottom:1px solid #b6aa9166}
+.nev-questions summary{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;cursor:pointer;padding:21px 0;font-size:clamp(17px,1.5vw,26px);font-weight:550;letter-spacing:-.04em}
+.nev-questions summary::-webkit-details-marker{display:none}
+.nev-questions small{font-size:12px;letter-spacing:.05em}
+.nev-questions details[open] span{transform:rotate(45deg)}
+.nev-about details p:not(.edge-kicker){margin:0 28px 22px 44px}
+.nev-rail a:hover{color:var(--accent)}
+@media(max-width:900px){
+ .nev .edge-header{height:68px}
+ .nev .photo-home{gap:10px}
+
+ .nev-credit{position:absolute;bottom:18px;right:5vw;font-size:10px}.nev-credit a{display:none}
+}
+@media(max-width:650px){
+ .nev{--pad:5vw}
+ .nev .edge-header{gap:8px;padding-inline:3vw}
+ .nev .nev-copy h1{font-size:10vw;line-height:1.12}
+ .nev .nev-cover{padding-bottom:10svh}
+ .nev-cover .nev-copy .edge-kicker{font-size:9px;margin-bottom:18px}
+ .nev-copy .edge-actions{margin-top:26px}
+ .nev .edge-button{min-height:46px;font-size:12px;padding-inline:17px}
+ .nev .edge-section-heading{align-items:start;flex-direction:column;gap:14px;margin-bottom:20px}
+ .nev .photo-home{gap:10px}
+ .nev .photo-home{grid-template-columns:1fr}.nev .photo-home .photo-tile{height:48vw}
+ .nev .photo-home .photo-tile-caption strong{font-size:17px}
+ .nev-questions summary{grid-template-columns:22px 1fr auto}
+ .nev-about details p:not(.edge-kicker){margin-left:34px}
+}
+
+
+
+.nev-rail{padding-block:14px 20px}
+.nev-rail .rail-short{display:none}
+.nev-rail .gear{position:relative;width:82px;margin:0 auto 3px}
+.nev-rail .gear{background:none;display:grid;place-items:center}
+.nev-rail .gear svg{display:block;width:100%;overflow:visible}
+.nev-rail .gear-2{animation:drone-hover 3s ease-in-out infinite}
+.nev-rail .gear-2 svg{width:132%}
+.rotor-spin{transform-origin:0 0;animation:propeller .34s linear infinite}
+.rotor-1,.rotor-2{animation-direction:reverse;animation-delay:-.08s}
+.film-light{animation:rec-dot 1.8s ease-in-out infinite}
+.nev-rail .gear-3{perspective:300px}
+.phone-shell{position:relative;height:87%;aspect-ratio:.49;transform-style:preserve-3d;animation:phone-turn 5s ease-in-out infinite;border-radius:8px;background:#49443d;box-shadow:0 0 0 1px #282726}
+.phone-shell:before,.phone-shell:after{content:'';position:absolute;top:6px;bottom:6px;width:6px;left:-3px;transform:rotateY(90deg);background:linear-gradient(#776959,#cbbfad 20%,#847361 24%,#dcd2c6 28%,#63584d)}
+.phone-shell:after{left:auto;right:-3px}
+.phone-screen{position:absolute;inset:0;transform:translateZ(3px);background:url('/images/great-room.png') 62% center/cover;border-radius:8px;border:2px solid #111;box-shadow:0 0 0 1px #b9aa91}
+.phone-screen:before{content:'';position:absolute;top:2px;left:33%;width:34%;height:5%;border-radius:6px;background:#101010}
+.phone-screen:after{content:'';position:absolute;inset:0;border-radius:6px;background:linear-gradient(110deg,transparent 26%,#ffffff57 45%,transparent 62%) 0% 0/300% 100%;animation:screen-glint 5s ease-in-out infinite}
+@keyframes propeller{to{transform:rotate(360deg)}}
+@keyframes phone-turn{0%,100%{transform:rotateY(-49deg)}50%{transform:rotateY(49deg)}}
+@keyframes screen-glint{50%{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){
+ .nev-rail .gear-2,.rotor-spin,.film-light,.phone-shell,.phone-screen:after{animation:none}
+}
+@keyframes drone-hover{50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes rec-dot{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.nev-rail .gear,.nev-rail .gear:after{animation:none}}
+
+
+
+@media(prefers-reduced-motion:no-preference){
+  .photo-iris{animation:lens-focus 4.8s ease-in-out infinite}
+  .photo-glint{animation:lens-shine 4.8s ease-in-out infinite}
+}
+@keyframes lens-focus{0%,40%,53%,100%{stroke-width:1}46%{stroke-width:12}}
+@keyframes lens-shine{0%,46%,58%,100%{opacity:.18}50%{opacity:.95}}
+
+@media(max-width:900px){
+  .nev-rail{padding:16px 2vw;background:#f5f2ea}
+  .nev-rail a{position:relative;padding:0;font-size:clamp(12px,3.2vw,15px);letter-spacing:-.02em}
+  .nev-rail a+a{border:0}
+  .nev-rail a+a:before{content:'';position:absolute;left:0;top:15%;height:70%;width:1px;background:#dcd6c7}
+  .nev-rail .gear{width:clamp(40px,11.6vw,60px);margin-bottom:6px;filter:drop-shadow(0 3px 3px #35271320)}
+  .nev-rail .gear-2 svg{width:118%}
+  .nev-rail .phone-shell,.nev-rail .phone-screen{border-radius:5px}
+  .nev-rail .rail-full{display:none}
+  .nev-rail .rail-short{display:inline}
+}
+
+.nev-services {scroll-margin-top:68px}
+.service-strip {display:grid;grid-template-columns:repeat(4,1fr);gap:1.35vw}
+.service-photo {position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:12px;background:var(--sand)}
+.service-photo span {
+  position:absolute;top:14px;left:14px;border-radius:24px;padding:7px 13px;
+  color:white;background:#151513cf;font:650 12px var(--sans)
+}
+/* Keep a single quadrant of the 2 × 2 concept sheet in frame. */
+.service-sample {position:absolute;height:201%;aspect-ratio:3/2;top:0;left:-213%}
+.service-photo-drone-media .service-sample {top:-101%;left:-55%}
+.service-photo-brand-content .service-sample {top:-101%;left:-240%}
+.service-strip h3 {font:520 clamp(21px,1.9vw,34px)/1.15 var(--sans);letter-spacing:-.045em;margin:18px 0 7px}
+.service-strip p {color:#625d55;font:450 clamp(14px,1.02vw,17px)/1.45 var(--sans)}
+.service-strip a:is(:hover,:focus-visible) h3,.nev-links nav a:hover {color:var(--accent)}
+@media(prefers-reduced-motion:no-preference) {
+  .service-photo img {transition:scale .55s ease}
+  .service-strip a:is(:hover,:focus-visible) img {scale:1.04}
+}
+.nev-links,.nev-links nav {display:flex;align-items:center;gap:12px 26px;flex-wrap:wrap}
+.nev-links {border-top:1px solid #dfd9cb;padding-top:24px;margin-top:32px;justify-content:space-between}
+.nev-links nav a {font-size:14px;font-weight:550;line-height:2}
+.nev-links .edge-button {background:#151513;color:white}
+@media(max-width:840px) {
+  .nev .nev-services .edge-section-heading {flex-direction:row;align-items:end;gap:10px}
+  .nev-services .edge-text-link {white-space:nowrap;font-size:13px}
+  .nev .nev-services h2 {font-size:clamp(30px,8.5vw,42px);text-wrap:balance}
+  .service-strip {grid-template-columns:repeat(2,1fr);gap:26px 14px}
+  .service-strip h3 {font-size:clamp(16px,4.7vw,25px);margin:12px 0 5px}
+  .service-strip p {font-size:14px;text-wrap:balance}
+  .service-photo span {top:9px;left:9px;padding:5px 10px;font-size:11px}
+  .nev-links {flex-direction:column;gap:16px}
+  .nev-links nav {justify-content:center;gap:6px 16px}
+  .nev-links nav a {font-size:13px}
+  .nev-links .edge-button {width:100%}
+}

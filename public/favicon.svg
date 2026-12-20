@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>New Edge Visuals</title>
+  <rect width="64" height="64" rx="13" fill="#171614"/>
+  <g fill="#fff8eb">
+    <path d="M5 31 32 19 59 31v7L32 26 5 38Z"/>
+    <path d="M15 8h12v3h-4l7 2h4l7-2h-4V8h12v3h-3l-10 5v2h-8v-2l-10-5h-3Z"/>
+  </g>
+  <path fill="#edb04d" d="M11 40 30 31v23H11ZM34 31l15 7H34Z"/>
+  <path fill="#ffdc89" d="M34 42h20v12H34Z"/>
+  <path stroke="#171614" stroke-width="3" d="M20 35v20M10 46l21-6m7 10h12"/>
+</svg>

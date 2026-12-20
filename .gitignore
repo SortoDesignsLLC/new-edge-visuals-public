@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env*
+*.tsbuildinfo
+
+# Local previews and generated files
+/*.png
+*.log
+next-env.d.ts
+# One-off design scripts
+/*.cjs
+!/verify*.cjs
