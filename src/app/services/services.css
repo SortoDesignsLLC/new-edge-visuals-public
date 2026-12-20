@@ -102,6 +102,20 @@
 .specialty-list article:target {border-color:var(--gold);background:#eae4d4;box-shadow:0 0 0 10px #eae4d4;clip-path:inset(0 -10px)}
 .catalog #staging-demo h3 {font:500 26px var(--sans);letter-spacing:-.04em;margin-bottom:16px}
 .catalog .svc-comparison {margin:0}
+.specialty-list article:has(.comparison-trigger) {position:relative}
+.specialty-list .comparison-trigger {
+  background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;
+  padding:0;text-align:left;cursor:pointer
+}
+.comparison-trigger::after {content:'';position:absolute;inset:0}
+.specialty-list article a {position:relative}
+@media(max-width:800px), (hover:none) {
+  .comparison-trigger::before {content:'↔';float:right;color:var(--gold);margin-left:8px}
+}
+/* Align the porch roof, front door and steps with the twilight photo. */
+#staging-demo[data-twilight=true] .svc-comparison-images > img {
+  transform:translate(.65%, .08%) rotate(-.12deg) scale(1.024, 1.031);
+}
 .svc-comparison-images {border-radius:12px}
 .svc-comparison figcaption {display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--sub);margin-top:12px}
 .catalog-process ol {list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;margin:38px 0;padding:0}

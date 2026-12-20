@@ -44,17 +44,39 @@ export function ServiceSelector() {
   );
 }
 
-export function BeforeAfterSlider() {
+const comparisons = {
+  staging: {
+    left: ['parkhill-lounge-empty.webp', 'AI visualization of the same room without furniture', 'Empty'],
+    right: ['parkhill-lounge.webp', 'Original furnished Parkhill lounge', 'Furnished'],
+    label: 'Compare the empty room and furnished photo',
+    caption: 'AI concept paired with the original furnished photo.',
+  },
+  twilight: {
+    left: ['parkhill-twilight.webp', 'Parkhill home at twilight with warmly lit windows', 'Twilight'],
+    right: ['parkhill-daytime.webp', 'The same home in daylight under a blue sky', 'Daytime'],
+    label: 'Compare daytime and twilight photography',
+    caption: 'Left for daytime, right for twilight.',
+  },
+};
+
+export function BeforeAfterSlider({ variant = 'staging' }: { variant?: keyof typeof comparisons }) {
   const [position, setPosition] = useState(50);
   const id = useId();
+  const { left, right, label, caption } = comparisons[variant];
+  const sizes = '(max-width: 800px) 90vw, 46vw';
   return <figure className="svc-comparison">
     <div className="svc-comparison-images" style={{ position: "relative", aspectRatio: "3 / 2", overflow: "hidden" }}>
-      <Image src="/images/parkhill-lounge.webp" alt="Original furnished Parkhill lounge" fill sizes="(max-width: 700px) 100vw, 75vw" />
-      <div className="svc-comparison-before" style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${100 - position}% 0 0)` }}><Image src="/images/parkhill-lounge-empty.webp" alt="AI visualization of the same room without furniture" fill sizes="(max-width: 700px) 100vw, 75vw" /></div>
-      <span className="svc-comparison-label svc-before-label">EMPTY</span><span className="svc-comparison-label svc-after-label">FURNISHED</span>
+      <Image src={'/images/' + right[0]} alt={right[1]} fill sizes={sizes} />
+      <div className="svc-comparison-before" style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${100 - position}% 0 0)` }}>
+        <Image src={'/images/' + left[0]} alt={left[1]} fill sizes={sizes} />
+      </div>
+      {position >= 25 && <span className="svc-comparison-label svc-before-label">{left[2].toUpperCase()}</span>}
+      {position <= 75 && <span className="svc-comparison-label svc-after-label">{right[2].toUpperCase()}</span>}
       <div className="svc-comparison-divider" style={{ left: `${position}%` }} aria-hidden="true"><span>↔</span></div>
-      <input className="svc-comparison-drag" id={id} aria-label="Compare the empty room and furnished photo" aria-valuetext={`${position}% empty room, ${100 - position}% furnished room`} type="range" min="0" max="100" value={position} onChange={event => setPosition(Number(event.target.value))} />
+      <input className="svc-comparison-drag" id={id} aria-label={label}
+        aria-valuetext={`${position}% ${left[2]}, ${100 - position}% ${right[2]}`}
+        type="range" min="0" max="100" value={position} onChange={event => setPosition(Number(event.target.value))} />
     </div>
-    <figcaption><label htmlFor={id}>Drag or use the arrow keys.</label><span>AI concept paired with the original furnished photo.</span></figcaption>
+    <figcaption><label htmlFor={id}>Drag or use the arrow keys.</label><span>{caption}</span></figcaption>
   </figure>;
 }
