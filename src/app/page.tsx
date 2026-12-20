@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Header, Footer } from '@/components/site';
 import ClientFilm from '@/components/client-film';
 import './home.css';
+import HomeIntro from './home-intro';
 const offerings = [
   { title: 'Listing photography', copy: 'Interiors, exteriors and details.', id: 'photography', short: 'Photos' },
   { title: 'Property films', copy: 'Walkthroughs and listing reels.', id: 'videography', short: 'Films' },
@@ -64,6 +65,7 @@ const questions = [
 ];
 
 export default function Home(){return <div className="nev">
+ <HomeIntro/>
  <Header overlay/>
  <main id="main-content">
   <section className="nev-cover">
