@@ -167,3 +167,9 @@
   .workspace:has(.extras) .choices img {width:46px}
   .workspace:has(.extras) .choices label {padding-block:6px}
 }
+
+@media (max-width:800px) {
+  .panel .choices small, .panel small, .choices b, .note, .status, .size span,
+  .progress button {font-size:14px}
+  .size, .fields label, .extras p {font-size:15px}
+}

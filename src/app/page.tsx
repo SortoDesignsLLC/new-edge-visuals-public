@@ -75,7 +75,7 @@ export default function Home(){return <div className="nev">
       <h1>Spaces and stories,<br/><em>in focus.</em></h1>
       <div className="edge-actions">
         <Link href="/book" className="edge-button edge-white">Book a shoot</Link>
-        <a href="#perspective" className="edge-button edge-glass">View our work</a>
+        <Link href="/portfolio" className="edge-button edge-glass">View our work</Link>
       </div>
     </div>
     <div className="nev-credit"><a href="#perspective">SCROLL ↓</a>Sample image</div>

@@ -1,0 +1,21 @@
+.button { display: none; }
+
+@media screen and (max-width: 800px) {
+  .button {
+    position: fixed;
+    right: calc(16px + env(safe-area-inset-right));
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    z-index: 35;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #121310;
+    color: #edcd94;
+    border: 1px solid #e8c88db3;
+    box-shadow: 0 4px 16px #0003;
+  }
+  .button:active { background: #34332c; }
+  .button:focus-visible { outline: 3px solid #e8c88d; outline-offset: 3px; }
+}

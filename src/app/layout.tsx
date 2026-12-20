@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import BackToTop from '@/components/back-to-top';
 import { isPublicSite, pageMetadata, siteOrigin } from './share-metadata';
 import './globals.css';
 import './editorial.css';
@@ -24,5 +25,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
-  return <html lang="en" data-scroll-behavior="smooth"><body id="top">{children}</body></html>;
+  return <html lang="en" data-scroll-behavior="smooth"><body id="top">{children}<BackToTop/></body></html>;
 }

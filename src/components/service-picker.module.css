@@ -96,3 +96,8 @@
   .top label,.mode {margin-top:6px}
   .example,.example[data-film=true] {max-height:27dvh}
 }
+
+@media (max-width:800px) {
+  .browse, .row small, .row b, .bottom span {font-size:14px}
+  .row strong {font-size:16px}
+}
