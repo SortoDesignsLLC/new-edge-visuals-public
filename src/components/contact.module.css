@@ -137,8 +137,8 @@
 }
 
 @media (max-width:800px) {
-  .panel label, .actions p {font-size:15px}
-  .intro {font-size:17px;line-height:1.55}
-  .address, .actions button {font-size:16px}
-  .kicker {font-size:12px}
+  .panel label, .actions p {font-size:16px}
+  .intro {font-size:18px;line-height:1.55}
+  .address, .actions button {font-size:17px}
+  .kicker {font-size:13px}
 }

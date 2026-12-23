@@ -103,33 +103,48 @@ body .photo-portrait .photo-tile-image,body .photo-portrait .photo-tile:after{bo
 
 /* Mobile reading sizes shared by the public pages. */
 @media (max-width: 800px) {
-  body .edge-header .edge-nav-book {font-size:13px}
+  body .edge-header {column-gap:12px;padding-inline:16px 10px}
+  body .edge-header.edge-header-overlay {padding-inline:12px 8px}
+  body .edge-header .edge-nav-book {font-size:14px;min-height:44px;padding-inline:14px;white-space:nowrap}
+  body .edge-header .edge-menu-toggle {
+    flex:0 0 48px;height:48px;justify-content:center;padding:0;gap:0;font-size:0;
+  }
+  body .edge-menu-toggle > span {font-size:34px;line-height:1}
+  body .edge-menu-toggle[aria-expanded=false] > span {
+    font-size:0;width:26px;height:20px;border-block:2px solid;
+    background:linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat;
+  }
+  @media (max-width:410px) {
+    body .edge-header {column-gap:8px}
+    body .edge-header .nev-brand > img {width:78px}
+    body .edge-header .edge-nav-book {padding-inline:11px}
+  }
   body .edge-page-intro p:not(.edge-kicker), body .edge-about-copy p,
   body .catalog .catalog-copy p, body .catalog-process li p {
-    font-size:17px; line-height:1.55;
+    font-size:18px; line-height:1.55;
   }
   body .edge-kicker, body .edge-page-intro .edge-kicker,
   .nev .nev-cover .nev-copy .edge-kicker, body .nev-credit,
-  body .service-photo span, body .svc-comparison-label {font-size:12px}
-  body .film-info small, body .signature-base, .nev .nev-questions small {font-size:13px}
+  body .service-photo span, body .svc-comparison-label {font-size:13px}
+  body .film-info small, body .signature-base, .nev .nev-questions small {font-size:14px}
   body .signature-invite p, body .signature-actions, body .signature nav,
   body .film-play, body .edge-button, body .nev .edge-button,
   body .nev-links nav a, body .nev .edge-text-link,
   body .catalog .catalog-button, body .catalog .catalog-link,
-  body .specialty-list a, body .svc-comparison figcaption {font-size:14px}
-  body .nev-rail .rail-short {font-size:clamp(13px,3.6vw,15px)}
-  body .specialty-list p, body .catalog .catalog-note {font-size:15px;line-height:1.5}
+  body .specialty-list a, body .svc-comparison figcaption {font-size:15px}
+  body .nev-rail .rail-short {font-size:clamp(14px,3.9vw,16px)}
+  body .specialty-list p, body .catalog .catalog-note {font-size:16px;line-height:1.5}
   body .nev .shoot-steps p, body .nev .service-strip p, body .nev-questions p,
-  body .catalog-copy ul, body .shoot-faq>summary {font-size:16px;line-height:1.5}
+  body .catalog-copy ul, body .shoot-faq>summary {font-size:17px;line-height:1.5}
 
-  body .pkg-page .eyebrow, .pkg-page .pkg-badge {font-size:11px}
+  body .pkg-page .eyebrow, .pkg-page .pkg-badge {font-size:12px}
   .pkg-page .pkg-at-glance span, .pkg-page .pkg-at-glance small,
-  .pkg-page .pkg-at-glance p, .pkg-page .pkg-addon-grid small {font-size:13px}
+  .pkg-page .pkg-at-glance p, .pkg-page .pkg-addon-grid small {font-size:14px}
   .pkg-page .pkg-addon-grid label, .pkg-page .pkg-card .button,
-  .pkg-page .pkg-note, .pkg-page .pkg-addon-result p {font-size:14px}
+  .pkg-page .pkg-note, .pkg-page .pkg-addon-result p {font-size:15px}
   .pkg-page .pkg-hero>div>p:not(.eyebrow), .pkg-page .pkg-section-title>p:not(.eyebrow),
   .pkg-page .pkg-bundle-grid p, .pkg-page .pkg-faq summary,
   .pkg-page .pkg-faq details>p, .pkg-page .pkg-faq>div>p:not(.eyebrow),
-  .pkg-page .pkg-rates dt {font-size:15px;line-height:1.5}
-  .pkg-page .pkg-card li {font-size:16px}
+  .pkg-page .pkg-rates dt {font-size:16px;line-height:1.5}
+  .pkg-page .pkg-card li {font-size:17px}
 }

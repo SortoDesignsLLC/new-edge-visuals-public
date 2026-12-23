@@ -98,6 +98,6 @@
 }
 
 @media (max-width:800px) {
-  .browse, .row small, .row b, .bottom span {font-size:14px}
-  .row strong {font-size:16px}
+  .browse, .row small, .row b, .bottom span {font-size:15px}
+  .row strong {font-size:17px}
 }
