@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import type { FormEvent } from 'react';
 import styles from './contact.module.css';
+import InstagramLink from './instagram-link';
 
 const email = 'newedgevisuals@gmail.com';
 
@@ -58,6 +59,7 @@ export default function Contact({ topic }: { topic: string }) {
         <a className={styles.address} href={href}>
           <Mail size={17} strokeWidth={1.5} aria-hidden="true" />{email}
         </a>
+        <InstagramLink className={styles.address} label="@newedgevisuals"/>
       </section>
     </main>
   );

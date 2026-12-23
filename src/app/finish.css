@@ -54,6 +54,21 @@ body .photo-portrait .photo-tile-image,body .photo-portrait .photo-tile:after{bo
 .signature-name em{color:#e4c68d}
 .signature-invite p,.signature-base{font-size:12px;line-height:1.6;color:#bdbab1}
 .signature-invite p{margin:5px 0 0}
+.signature-instagram {
+  display:inline-flex;align-items:center;gap:10px;min-height:48px;
+  margin-top:16px;padding:0 19px;border-radius:999px;border:1px solid #e4c68da6;
+  background:#e4c68d0d;color:#f0d39c;font-size:16px;font-weight:600;
+  transition:background .2s,color .2s;
+}
+.signature a.signature-instagram:hover,.signature a.signature-instagram:focus-visible {
+  background:#e4c68d;color:#141412;text-decoration:none;
+}
+.signature-instagram:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+.edge-mobile-nav {max-height:calc(100dvh - 100px);overflow-y:auto}
+.edge-mobile-nav .menu-instagram {
+  display:flex;align-items:center;gap:10px;color:#e4c68d;font-size:17px;
+  border-top:1px solid #ffffff26;margin-top:10px;padding-block:18px 8px;
+}
 .signature-actions{font-size:13px;font-weight:600}
 .signature-book{background:#e4c68d;color:#141412;display:inline-flex;align-items:center;border-radius:30px;padding:0 19px;min-height:43px}
 .signature-base{border-top:1px solid #ffffff26;padding:17px 0 20px}
@@ -89,15 +104,18 @@ body .photo-portrait .photo-tile-image,body .photo-portrait .photo-tile:after{bo
 .signature .nev-brand{margin-bottom:6px}
 .about-brand{float:right;width:min(31%,340px);height:auto;margin:-28px 0 0 4vw}
 .edge-page-intro:has(.about-brand){display:flow-root}
+.edge-header .nev-brand .nev-mark{width:69px}
+.edge-header .nev-brand > img{width:124px}
+.edge-header .edge-nav-book{padding:11px 19px;min-height:42px}
 @media(max-width:1080px){
  .edge-header .nev-brand{gap:7px}
- .edge-header .nev-brand .nev-mark{width:50px}
- .edge-header .nev-brand > img{width:96px}
+ .edge-header .nev-brand .nev-mark{width:54px}
+ .edge-header .nev-brand > img{width:102px}
 }
 @media(max-width:760px){
  .about-brand{float:none;width:220px;margin:-32px auto 0}
- .edge-header .nev-brand .nev-mark{width:46px;margin:4px}
- .edge-header .nev-brand > img{width:86px}
+ .edge-header .nev-brand .nev-mark{width:50px;margin:4px}
+ .edge-header .nev-brand > img{width:92px}
 }
 @media(max-width:370px){.edge-header .nev-brand > img{display:none}}
 
@@ -105,7 +123,7 @@ body .photo-portrait .photo-tile-image,body .photo-portrait .photo-tile:after{bo
 @media (max-width: 800px) {
   body .edge-header {column-gap:12px;padding-inline:16px 10px}
   body .edge-header.edge-header-overlay {padding-inline:12px 8px}
-  body .edge-header .edge-nav-book {font-size:14px;min-height:44px;padding-inline:14px;white-space:nowrap}
+  body .edge-header .edge-nav-book {font-size:13px;min-height:44px;padding:9px 12px;white-space:nowrap}
   body .edge-header .edge-menu-toggle {
     flex:0 0 48px;height:48px;justify-content:center;padding:0;gap:0;font-size:0;
   }
@@ -116,8 +134,8 @@ body .photo-portrait .photo-tile-image,body .photo-portrait .photo-tile:after{bo
   }
   @media (max-width:410px) {
     body .edge-header {column-gap:8px}
-    body .edge-header .nev-brand > img {width:78px}
-    body .edge-header .edge-nav-book {padding-inline:11px}
+    body .edge-header .nev-brand > img {width:84px}
+    body .edge-header .edge-nav-book {padding-inline:10px}
   }
   body .edge-page-intro p:not(.edge-kicker), body .edge-about-copy p,
   body .catalog .catalog-copy p, body .catalog-process li p {

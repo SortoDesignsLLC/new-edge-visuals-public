@@ -116,7 +116,8 @@
 }
 
 .actions button:hover { background: #73512d; }
-.address { min-height: 44px; }
+.address { min-height: 44px; display: flex; width: fit-content; }
+.address svg { width: 21px; height: 21px; }
 .address svg { color: #91632a; }
 .address:hover { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -133,7 +134,7 @@
   .panel label { font-size: 13px; gap: 2px; }
   .actions button { width: 100%; justify-content: center; }
   .actions, .address { justify-content: center; }
-  .address { display: flex; }
+  .address { margin-inline: auto; }
 }
 
 @media (max-width:800px) {

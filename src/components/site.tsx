@@ -1,5 +1,6 @@
 import Brand from './brand';
 import Link from 'next/link';
+import InstagramLink from './instagram-link';
 import { AnimatedService } from './animated-icons';
 import Navigation from './navigation';
 export const services = ['Photography', 'Videography', 'Drone Media', 'Virtual Tours', 'Floor Plans', 'Brand Content'];
@@ -12,6 +13,7 @@ export function Footer() {
         <div>
           <Brand/>
           <p>Maryland · Washington, DC · Northern Virginia</p>
+          <InstagramLink className="signature-instagram"/>
         </div>
         <div className="signature-actions">
           <Link href="/book" className="signature-book">Book a shoot</Link>

@@ -78,7 +78,7 @@ export default function Home(){return <div className="nev">
         <Link href="/portfolio" className="edge-button edge-glass">View our work</Link>
       </div>
     </div>
-    <div className="nev-credit"><a href="#perspective">SCROLL ↓</a>Sample image</div>
+    <div className="nev-credit"><a href="#perspective">SCROLL ↓</a></div>
   </section>
   <nav className="nev-rail" aria-label="Featured services">
     {offerings.map(({title,id,short},i)=>(
