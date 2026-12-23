@@ -9,7 +9,7 @@ const offerings = [
   { title: 'Listing photography', copy: 'Interiors, exteriors and details.', id: 'photography', short: 'Photos' },
   { title: 'Property films', copy: 'Walkthroughs and listing reels.', id: 'videography', short: 'Films' },
   { title: 'Aerial views', copy: 'Drone photos and video.', id: 'drone-media', short: 'Aerial' },
-  { title: 'Brand & social', copy: 'Agent intros and business profiles.', id: 'brand-content', short: 'Branding' },
+  { title: 'Brand & social', copy: 'Agent intros and business profiles.', id: 'brand-content', short: 'Content' },
 ];
 
 function StepIcon({kind}: {kind: string}) {
